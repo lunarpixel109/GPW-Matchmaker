@@ -1,4 +1,5 @@
 using System.Globalization;
+using Scriptables;
 using TMPro;
 using UnityEngine;
 
@@ -13,8 +14,8 @@ public class PlayerInformationPanel : MonoBehaviour
 
     [SerializeField] private RoomWindow roomWindow;
 
-    private RoomItem previousPlayer;
-    private RoomItem currentPlayer;
+    private ItemData previousPlayer;
+    private ItemData currentPlayer;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -38,27 +39,27 @@ public class PlayerInformationPanel : MonoBehaviour
 
             previousPlayer = currentPlayer;
 
-            playerInformationHeader.GetComponentInChildren<TextMeshProUGUI>().text = currentPlayer.data.displayName;
+            playerInformationHeader.GetComponentInChildren<TextMeshProUGUI>().text = currentPlayer.displayName;
 
-            for (int i = 0; i < currentPlayer.data.propertyStore.properties.Count; ++i) {
+            for (int i = 0; i < currentPlayer.propertyStore.properties.Count; ++i) {
                 var propertyObject = Instantiate(playerPropertyPrefab, playerPropertyPanel.transform);
-                propertyObject.name = currentPlayer.data.propertyStore.properties[i].name;
+                propertyObject.name = currentPlayer.propertyStore.properties[i].name;
                 var header = GameObject
                     .Find($"Canvas/PlayerInformationPanel/PlayerProperties/{propertyObject.name}/Property Name")
                     .GetComponent<TextMeshProUGUI>();
                 var value = GameObject
                     .Find($"Canvas/PlayerInformationPanel/PlayerProperties/{propertyObject.name}/Property Value")
                     .GetComponent<TextMeshProUGUI>();
-                header.text = currentPlayer.data.propertyStore.properties[i].name;
-                switch (currentPlayer.data.propertyStore.properties[i].propertyType) {
+                header.text = currentPlayer.propertyStore.properties[i].name;
+                switch (currentPlayer.propertyStore.properties[i].propertyType) {
                     case PropertyType.Bool:
-                        value.text = currentPlayer.data.propertyStore.propertyValues[i].BoolValue.ToString();
+                        value.text = currentPlayer.propertyStore.propertyValues[i].BoolValue.ToString();
                         break;
                     case PropertyType.Number:
-                        value.text = currentPlayer.data.propertyStore.propertyValues[i].NumberValue.ToString(CultureInfo.CurrentCulture);
+                        value.text = currentPlayer.propertyStore.propertyValues[i].NumberValue.ToString(CultureInfo.CurrentCulture);
                         break;
                     case PropertyType.String:
-                        value.text = currentPlayer.data.propertyStore.properties[i].validStrings[(int)currentPlayer.data.propertyStore.propertyValues[i].NumberValue];
+                        value.text = currentPlayer.propertyStore.properties[i].validStrings[(int)currentPlayer.propertyStore.propertyValues[i].NumberValue];
                         break;
                 }
             }

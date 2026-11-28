@@ -32,6 +32,8 @@ public class PatienceVisuals : MonoBehaviour
         if (warningPrefab != null && warningCanvas != null)
         {
             warningText = Instantiate(warningPrefab, warningCanvas.transform);
+            
+            warningText.raycastTarget = false;
 
             // Make the warning symbol follow the character
             PlayerWarnings playerWarning = warningText.gameObject.AddComponent<PlayerWarnings>();
