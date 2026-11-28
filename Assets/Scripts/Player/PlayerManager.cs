@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class PlayerManager : MonoBehaviour
     private PlayerPatience _playerPatience;
     private PatienceVisuals _patienceVisuals;
     private RoomItem _roomItem;
-    private TMP_Text _warningText;
+    private Image _warningText;
     private int _floorMask;
 
     public GameObject queueFloor;
@@ -17,7 +18,7 @@ public class PlayerManager : MonoBehaviour
         _steeringAgent = GetComponent<SteeringAgent>();
         _playerPatience = GetComponent<PlayerPatience>();
         _patienceVisuals = GetComponent<PatienceVisuals>();
-        _warningText = GetComponentInChildren<TMP_Text>();
+        _warningText = GetComponentInChildren<Image>();
         _floorMask = LayerMask.GetMask("Floor");
 
         _steeringAgent.enabled = false; // inert until placed
@@ -62,6 +63,11 @@ public class PlayerManager : MonoBehaviour
     /// Finds the floor below the item's resting position and starts the agent.
     public bool TryPlace() {
         Vector3 origin = transform.position + Vector3.up;
+        if (queueFloor != null) {
+            _steeringAgent.queueFloor = queueFloor;
+            _steeringAgent.enabled = true;
+            return true;
+        }
         if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 100f, _floorMask)) {
             return false;
         }
@@ -78,6 +84,9 @@ public class PlayerManager : MonoBehaviour
     }
 
     private void Initialize() {
+        queueFloor = GameObject.FindGameObjectWithTag("Floor");
+        _steeringAgent.queueFloor = queueFloor;
+        
         var rend = GetComponent<Renderer>();
 
         //_playerPatience.notificationCanvas = canvas;
@@ -85,6 +94,6 @@ public class PlayerManager : MonoBehaviour
         _patienceVisuals.characterVisual = transform;
         _patienceVisuals.characterRenderer = rend;
         //_patienceVisuals.characterMaterial = rend.material;
-        _patienceVisuals.warningText = _warningText;
+        _patienceVisuals.warningImage = _warningText;
     }
 }

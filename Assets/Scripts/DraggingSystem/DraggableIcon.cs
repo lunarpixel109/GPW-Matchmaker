@@ -1,6 +1,7 @@
 using Scriptables;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using TMPro;
 
 public class DraggableIcon : MonoBehaviour, IPointerDownHandler
@@ -24,9 +25,11 @@ public class DraggableIcon : MonoBehaviour, IPointerDownHandler
     {
         var rt = (RectTransform)transform;
         rt.SetParent(slotTransform, false);
+        rt.localPosition = Vector3.zero;
         rt.anchorMin = Vector2.zero;
         rt.anchorMax = Vector2.one;
         rt.offsetMin = rt.offsetMax = Vector2.zero;
+        RandomGradient.Apply(this.gameObject.GetComponent<Image>(), RandomGradient.Direction.Horizontal);
     }
 
     public void OnPointerDown(PointerEventData e)

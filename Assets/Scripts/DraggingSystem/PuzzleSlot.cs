@@ -1,6 +1,8 @@
 using System.Collections;
 using Scriptables;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -8,10 +10,12 @@ using UnityEngine.UI;
 /// and holds its icon like a LobbySlot does, so a placed icon can be picked back up and moved elsewhere.
 /// </summary>
 [RequireComponent(typeof(Image))]
-public class PuzzleSlot : MonoBehaviour, IDropTarget
+public class PuzzleSlot : MonoBehaviour, IDropTarget, IPointerEnterHandler, IPointerExitHandler
 {
     [Tooltip("If on, only 'accepts' can be dropped here. If off, any item is allowed.")]
     public bool requireCorrectItem = true;
+    
+    public RoomWindow roomWindow;
 
     public ItemData accepts;
     public PuzzleManager manager;
@@ -31,6 +35,7 @@ public class PuzzleSlot : MonoBehaviour, IDropTarget
     {
         img = GetComponent<Image>();
         img.color = neutral;
+        if (!roomWindow) roomWindow = FindObjectOfType<RoomWindow>();
     }
 
     void OnEnable()  => DragManager.Targets.Add(this);
@@ -86,5 +91,18 @@ public class PuzzleSlot : MonoBehaviour, IDropTarget
     {
         yield return new WaitForSecondsRealtime(seconds);
         if (occupant == null) img.color = neutral;
+    }
+    
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (occupant != null && roomWindow)
+            roomWindow.currentItem = occupant.data;
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        // optional: clear it when leaving
+        // if (roomWindow && occupant != null && roomWindow.currentItem == occupant.data)
+        //     roomWindow.currentItem = null;
     }
 }

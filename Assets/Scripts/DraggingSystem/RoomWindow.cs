@@ -1,4 +1,5 @@
 using System;
+using Scriptables;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -10,23 +11,25 @@ public class RoomWindow : MonoBehaviour, IPointerDownHandler
     public Camera roomCamera;
     public LayerMask pickMask, floorMask;
 
-    public RoomItem currentItem;
+    public ItemData currentItem;
 
-    private void Update() { //faciltates the abiltiy for current item for "hover"
-        if (EventSystem.current.IsPointerOverGameObject()) {
-            if (TryGetRay(Mouse.current.position.ReadValue(), out var ray) &&
-                Physics.Raycast(ray, out var hit, 100f, pickMask)) {
-                var item = hit.collider.GetComponentInParent<RoomItem>();
-                if (item) { currentItem = item; }
-            }
-            Debug.Log(currentItem);
+    private void Update() {
+        Vector2 pos = Mouse.current.position.ReadValue();
+        if (!Contains(pos)) return; // only raycast when actually over the room view
+
+        if (TryGetRay(pos, out var ray) && Physics.Raycast(ray, out var hit, 100f, pickMask)) {
+            var item = hit.collider.GetComponentInParent<RoomItem>();
+            if (item) currentItem = item.data;
         }
     }
 
     bool TryGetRay(Vector2 screenPos, out Ray ray) {
         ray = default;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                view.rectTransform, screenPos, null, out var local)) return false; // null = Overlay canvas
+                view.rectTransform, screenPos, null, out var local)) {
+            Debug.LogWarning("WTF CANVAS");
+            return false;
+        }; // null = Overlay canvas
         var r = view.rectTransform.rect;
         var uv = new Vector2((local.x - r.x) / r.width, (local.y - r.y) / r.height);
         //uv = view.uvRect.position + Vector2.Scale(uv, view.uvRect.size);   // crop remap
