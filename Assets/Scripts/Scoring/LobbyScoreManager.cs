@@ -82,8 +82,8 @@ namespace Scoring {
                         break;
                     case PropertyType.String:
                         difference = Mathf.Abs(aVal.NumberValue - bVal.NumberValue);
-                        //difference = Mathf.Min(directDifference,
-                        //    condition.property.validStrings.Count - directDifference);
+                        difference = Mathf.Min(difference,
+                            condition.property.validStrings.Count - difference);
                         if (difference > condition.okBounds) {
                             scoreLevels.Add(ScoreLevel.Bad);
                         } else if (difference <= condition.okBounds && difference > condition.goodBounds) {
