@@ -45,6 +45,7 @@ namespace Scoring {
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start() {
             playerProperties = GetComponentsInChildren<PuzzleSlot>().ToList();
+            overallScoreManager = FindAnyObjectByType<OverallScoreManager>();
             submitButton.onClick.AddListener(SubmitPressed);
         }
 

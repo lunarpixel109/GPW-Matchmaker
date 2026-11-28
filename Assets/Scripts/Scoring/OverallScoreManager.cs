@@ -33,9 +33,6 @@ namespace Scoring {
                 scoreManager.onScoringComplete += UpdateAndShowScore;
             }
 
-
-            overallScoreText.text = currentCCU.ToString();
-
             forceScoring.Enable();
             forceScoring.performed += _ => Score();
             
@@ -46,9 +43,6 @@ namespace Scoring {
         private void UpdateAndShowScore(FinalScoreLevel ccuChange, Transform lobby) {
             // 1. Update the player score (stored in here for now)
             gameManager.Score += ccuChange.valueChange;
-
-            // 2. Show new score on main score text
-            overallScoreText.text = currentCCU.ToString();
 
             // 3. Show custom score change stamp
             StartCoroutine(ShowChangeInScore(ccuChange, lobby));

@@ -26,7 +26,10 @@ public class RoomWindow : MonoBehaviour, IPointerDownHandler
     bool TryGetRay(Vector2 screenPos, out Ray ray) {
         ray = default;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                view.rectTransform, screenPos, null, out var local)) return false; // null = Overlay canvas
+                view.rectTransform, screenPos, null, out var local)) {
+            Debug.LogWarning("WTF CANVAS");
+            return false;
+        }; // null = Overlay canvas
         var r = view.rectTransform.rect;
         var uv = new Vector2((local.x - r.x) / r.width, (local.y - r.y) / r.height);
         //uv = view.uvRect.position + Vector2.Scale(uv, view.uvRect.size);   // crop remap

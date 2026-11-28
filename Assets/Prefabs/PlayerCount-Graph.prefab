@@ -372,7 +372,7 @@ GameObject:
   - component: {fileID: 9049402596770838635}
   - component: {fileID: 7254963627881057151}
   m_Layer: 5
-  m_Name: CCP-Graph
+  m_Name: PlayerCount-Graph
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
