@@ -123,14 +123,23 @@ namespace Scoring {
 
 
         public float GetOverallScore(List<ScoreCondition> conditions) {
-            int pairCount = playerProperties.Count - 1;
-            if (pairCount < 1) return 1f; // or 0f, whatever a lone player should score
-
+            int count = playerProperties.Count;
             float overallScore = 0;
-            for (int i = 0; i < pairCount; ++i) {
-                overallScore += ScoreMatch(playerProperties[i].occupant.data.propertyStore, playerProperties[i + 1].occupant.data.propertyStore, conditions);
+            int pairCount = 0;
+
+            for (int i = 0; i < count - 1; ++i) {
+                for (int j = i + 1; j < count; ++j) {
+                    overallScore += ScoreMatch(
+                        playerProperties[i].occupant.data.propertyStore,
+                        playerProperties[j].occupant.data.propertyStore,
+                        conditions);
+                    pairCount++;
+                }
             }
-            return overallScore / pairCount;
+
+            float result = overallScore / pairCount;
+            Debug.Log($"[LOBBY SCORE] Overall: {result} over {pairCount} pairs");
+            return result;
         }
 
         public FinalScoreLevel GetFinalScoreLevel(List<ScoreCondition> conditions, List<FinalScoreLevel> finalScoreLevels) {
