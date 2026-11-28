@@ -58,16 +58,18 @@ namespace Scoring {
         float ScoreMatch(PropertyStore a, PropertyStore b, List<ScoreCondition> scoreConditions) {
 
             List<ScoreLevel> scoreLevels = new List<ScoreLevel>();
-            int maxScore = 0;
+            float maxScore = 0;
 
             foreach (ScoreCondition condition in scoreConditions) {
                 maxScore += 4;
                 PropertyValue aVal = a.GetPropertyValue(condition.property);
                 PropertyValue bVal = b.GetPropertyValue(condition.property);
+                //Debug.Log($"Scoring {condition.property.propertyName}");
                 switch (condition.property.propertyType) {
 
                     case PropertyType.Number:
                         float difference = Mathf.Abs(aVal.NumberValue - bVal.NumberValue);
+                        //Debug.Log($"[LOBBY SCORE] {difference}");
                         if (difference > condition.okBounds) {
                             scoreLevels.Add(ScoreLevel.Bad);
                         } else if (difference <= condition.okBounds && difference > condition.goodBounds) {
@@ -76,7 +78,7 @@ namespace Scoring {
                             scoreLevels.Add(ScoreLevel.Good);
                         } else if (difference <= condition.excellentBounds && difference > 0) {
                             scoreLevels.Add(ScoreLevel.Excellent);
-                        } else if (difference == 0) {
+                        } else if (Mathf.Approximately(difference, 0)) {
                             scoreLevels.Add(ScoreLevel.Perfect);
                         }
                         break;
@@ -84,6 +86,7 @@ namespace Scoring {
                         difference = Mathf.Abs(aVal.NumberValue - bVal.NumberValue);
                         difference = Mathf.Min(difference,
                             condition.property.validStrings.Count - difference);
+                        //Debug.Log($"[LOBBY SCORE] {difference}");
                         if (difference > condition.okBounds) {
                             scoreLevels.Add(ScoreLevel.Bad);
                         } else if (difference <= condition.okBounds && difference > condition.goodBounds) {
@@ -92,7 +95,7 @@ namespace Scoring {
                             scoreLevels.Add(ScoreLevel.Good);
                         } else if (difference <= condition.excellentBounds && difference > 0) {
                             scoreLevels.Add(ScoreLevel.Excellent);
-                        } else if (difference == 0) {
+                        } else if (Mathf.Approximately(difference, 0)) {
                             scoreLevels.Add(ScoreLevel.Perfect);
                         }
                         break;
@@ -104,13 +107,15 @@ namespace Scoring {
                         }
                         break;
                 }
+
+                //Debug.Log(scoreLevels[^1]); // Log the last element of list
             }
 
             float totalScore = 0;
             foreach (ScoreLevel scoreLevel in scoreLevels) {
                 totalScore += (int)scoreLevel;
             }
-
+           // Debug.Log($"[LOBBY SCORE] Total Score: {totalScore} Match Score: {totalScore/maxScore}");
             return totalScore / maxScore;
 
         }
@@ -118,20 +123,14 @@ namespace Scoring {
 
 
         public float GetOverallScore(List<ScoreCondition> conditions) {
-            float overallScore = 0;
-            float maxScore = 0;
-            for (int i = 0; i < playerProperties.Count() - 1; ++i) {
-                if (i > 0) {
-                    overallScore += ScoreMatch(playerProperties[i].occupant.data.propertyStore, playerProperties[i - 1].occupant.data.propertyStore, conditions);
-                }
-                overallScore += ScoreMatch(playerProperties[i].occupant.data.propertyStore, playerProperties[i + 1].occupant.data.propertyStore, conditions);
-                maxScore += 2;
-            }
-            Debug.Log(overallScore / maxScore);
-            
-            
-            return overallScore / maxScore;
+            int pairCount = playerProperties.Count - 1;
+            if (pairCount < 1) return 1f; // or 0f, whatever a lone player should score
 
+            float overallScore = 0;
+            for (int i = 0; i < pairCount; ++i) {
+                overallScore += ScoreMatch(playerProperties[i].occupant.data.propertyStore, playerProperties[i + 1].occupant.data.propertyStore, conditions);
+            }
+            return overallScore / pairCount;
         }
 
         public FinalScoreLevel GetFinalScoreLevel(List<ScoreCondition> conditions, List<FinalScoreLevel> finalScoreLevels) {
