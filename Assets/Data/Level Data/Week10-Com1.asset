@@ -27,8 +27,8 @@ MonoBehaviour:
   winLose: 0
   carryPreviousLevelScoreOver: 0
   StartingScore: 0
-  winScore: 10
-  currentScore: 21
+  winScore: 1000
+  currentScore: 0
   levelTime: 100000
   playerGenerationCooldown: 1
   scene: {fileID: 102900000, guid: 0c5085163f0c74e2baf7ac1d2ce78337, type: 3}
