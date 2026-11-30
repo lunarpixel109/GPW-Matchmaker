@@ -12,7 +12,7 @@ public class RoomWindow : MonoBehaviour, IPointerDownHandler
     public LayerMask pickMask, floorMask;
 
     public ItemData currentItem;
-
+    public bool isHovering = false;
     private void Update() {
         Vector2 pos = Mouse.current.position.ReadValue();
         if (!Contains(pos)) return; // only raycast when actually over the room view
@@ -20,6 +20,9 @@ public class RoomWindow : MonoBehaviour, IPointerDownHandler
         if (TryGetRay(pos, out var ray) && Physics.Raycast(ray, out var hit, 100f, pickMask)) {
             var item = hit.collider.GetComponentInParent<RoomItem>();
             if (item) currentItem = item.data;
+            isHovering = true;
+        } else {
+            isHovering = false;
         }
     }
 

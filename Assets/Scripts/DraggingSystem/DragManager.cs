@@ -39,10 +39,12 @@ public class DragManager : MonoBehaviour
     bool proxyShown;
     IDropTarget hoverTarget;
 
+    public bool isDragging;
+
     void Awake() => Instance = this;
 
-    public void BeginDrag(ItemData data, RoomItem from = null)
-    {
+    public void BeginDrag(ItemData data, RoomItem from = null) {
+        isDragging = true;
         heldPlayer = data;
         source3D = from;
         feel = data.feel != null ? data.feel : defaultFeel;
@@ -57,7 +59,7 @@ public class DragManager : MonoBehaviour
         Patience2D patienceVisual = ghost2DPlayer.GetComponent<Patience2D>();
         if (patienceVisual != null && from != null)
         {
-           patienceVisual.patience = from.GetComponent<PlayerPatience>();
+            patienceVisual.patience = from.GetComponent<PlayerPatience>();
         }
 
         ghost2DPlayer.sprite = data.icon;
@@ -132,8 +134,8 @@ public class DragManager : MonoBehaviour
             EndDrag(mousePos, mouseIn3D, onFloor);
     }
 
-    void EndDrag(Vector2 mouseP, bool inside, bool onFloor)
-    {
+    void EndDrag(Vector2 mouseP, bool inside, bool onFloor) {
+        isDragging = false;
         // Clear this first: Settle runs synchronously up to its first yield and uses
         // source3D to detect a re-pickup, so a stale value makes it bail out immediately.
         RoomItem from = source3D;

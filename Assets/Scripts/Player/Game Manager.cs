@@ -19,6 +19,10 @@ public class GameManager : MonoBehaviour
 	[SerializeField] private LevelData loseScene;
 
 
+	public LevelData GetLevelData() {
+		return currentLevel;
+	}
+
 	public int Score;
 	public float timer;
 	public bool pause;
@@ -35,14 +39,10 @@ public class GameManager : MonoBehaviour
 			print("xcxcxcxcxcxcxcxcxcxcxcxcxcxcxcxcxcxcxcx");
 			DestroyImmediate(this);
 		}
-	}
 
-	// Start is called once before the first execution of Update after the MonoBehaviour is created
-	void Start()
-	{
 		if (previousLevel != null && currentLevel.carryPreviousLevelScoreOver == true)
 		{
-				Score = previousLevel.currentScore;
+			Score = previousLevel.currentScore;
 		}
 		else
 		{
@@ -51,6 +51,7 @@ public class GameManager : MonoBehaviour
 
 		timer = currentLevel.levelTime;
 	}
+
 
 	// Update is called once per frame
 	void Update()

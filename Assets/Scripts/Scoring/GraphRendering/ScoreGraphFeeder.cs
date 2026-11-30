@@ -12,7 +12,7 @@ public class ScoreGraphFeeder : MonoBehaviour {
     [SerializeField] private float score;
     [SerializeField] private int maxPoints = 100;
     [SerializeField, Range(0f, 0.5f)] private float padding = 0.1f;
-    
+
     [Header("Score")]
     [SerializeField] private bool allowNegativeScore = true;
     [SerializeField] private TMP_Text scoreLabel;
@@ -31,9 +31,15 @@ public class ScoreGraphFeeder : MonoBehaviour {
     private readonly List<float> timeHistory = new List<float>();
     private float graphStartTime;
 
-    private void Start() 
+    private void Start()
     {
+
         ResetGraph();
+
+        //score = GameManager.Instance.Score;
+        SetGoal(GameManager.Instance.GetLevelData().winScore);
+        Refresh();
+
     }
 
     /// <summary>Adds a positive or negative amount to the score and plots the new total.</summary>
@@ -51,7 +57,7 @@ public class ScoreGraphFeeder : MonoBehaviour {
 
     /// <summary>Resets the score to 0 and clears the graph, e.g. for a new round.</summary>
     public void ResetGraph() {
-        score = 0f;
+        score = GameManager.Instance.Score;
         graphStartTime = Time.time;
         scoreHistory.Clear();
         timeHistory.Clear();
