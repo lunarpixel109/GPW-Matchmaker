@@ -13,18 +13,17 @@ MonoBehaviour:
   m_Name: Skill
   m_EditorClassIdentifier: Assembly-CSharp::MagicBag
   numberValues:
-  - 9
-  - 13
-  - 94
-  - 37
-  - 58
-  - 100
-  - 24
-  - 31
-  - 73
-  - 60
-  - 93
-  - 67
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   stringValues: []
   propertiesFile: {fileID: 4900000, guid: c3a121b018ee7c84b9c75471fd4e53c2, type: 3}
   column: 2

@@ -13,4 +13,15 @@ MonoBehaviour:
   m_Name: Name2
   m_EditorClassIdentifier: Assembly-CSharp::NameList
   names:
-  - Second
+  - Movie
+  - Hams
+  - Paper
+  - Chicken
+  - Tiger
+  - Lion
+  - Gonzales
+  - John
+  - Meow
+  - Jack
+  - King
+  - State

@@ -61,6 +61,7 @@ namespace Scoring {
             float maxScore = 0;
 
             foreach (ScoreCondition condition in scoreConditions) {
+                Debug.Log($"Trying to score {condition.property.name}");
                 maxScore += 4;
                 PropertyValue aVal = a.GetPropertyValue(condition.property);
                 PropertyValue bVal = b.GetPropertyValue(condition.property);
@@ -72,14 +73,19 @@ namespace Scoring {
                         //Debug.Log($"[LOBBY SCORE] {difference}");
                         if (difference > condition.okBounds) {
                             scoreLevels.Add(ScoreLevel.Bad);
+                            Debug.Log($"{condition.property.name} scored bad");
                         } else if (difference <= condition.okBounds && difference > condition.goodBounds) {
                             scoreLevels.Add(ScoreLevel.OK);
+                            Debug.Log($"{condition.property.name} scored ok");
                         } else if (difference <= condition.goodBounds && difference > condition.excellentBounds) {
                             scoreLevels.Add(ScoreLevel.Good);
                         } else if (difference <= condition.excellentBounds && difference > 0) {
                             scoreLevels.Add(ScoreLevel.Excellent);
                         } else if (Mathf.Approximately(difference, 0)) {
                             scoreLevels.Add(ScoreLevel.Perfect);
+                            Debug.Log($"{condition.property.name} scored perfect");
+                        } else {
+                            Debug.Log($"What the actual fuck {condition.property.name}");
                         }
                         break;
                     case PropertyType.String:
@@ -89,14 +95,25 @@ namespace Scoring {
                         //Debug.Log($"[LOBBY SCORE] {difference}");
                         if (difference > condition.okBounds) {
                             scoreLevels.Add(ScoreLevel.Bad);
-                        } else if (difference <= condition.okBounds && difference > condition.goodBounds) {
+                            Debug.Log($"{condition.property.name} scored bad");
+                        }
+                        else if (difference <= condition.okBounds && difference > condition.goodBounds)
+                        {
                             scoreLevels.Add(ScoreLevel.OK);
-                        } else if (difference <= condition.goodBounds && difference > condition.excellentBounds) {
+                            Debug.Log($"{condition.property.name} scored ok");
+                        }
+                        else if (difference <= condition.goodBounds && difference > condition.excellentBounds)
+                        {
                             scoreLevels.Add(ScoreLevel.Good);
                         } else if (difference <= condition.excellentBounds && difference > 0) {
                             scoreLevels.Add(ScoreLevel.Excellent);
                         } else if (Mathf.Approximately(difference, 0)) {
                             scoreLevels.Add(ScoreLevel.Perfect);
+                            Debug.Log($"{condition.property.name} scored perfect");
+                        }
+                        else
+                        {
+                            Debug.Log($"What the actual fuck {condition.property.name}");
                         }
                         break;
                     case PropertyType.Bool:

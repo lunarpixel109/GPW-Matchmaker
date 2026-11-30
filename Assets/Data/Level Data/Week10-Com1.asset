@@ -30,5 +30,5 @@ MonoBehaviour:
   winScore: 1000
   currentScore: 0
   levelTime: 100000
-  playerGenerationCooldown: 1
-  scene: {fileID: 102900000, guid: 0c5085163f0c74e2baf7ac1d2ce78337, type: 3}
+  playerGenerationCooldown: 4
+  sceneIndex: 3

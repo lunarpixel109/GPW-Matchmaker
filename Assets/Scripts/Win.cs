@@ -9,7 +9,7 @@ public class Win : MonoBehaviour
     [SerializeField] private TextMeshProUGUI text;
     [SerializeField] private LevelData winData;
 
-    [SerializeField] private SceneAsset main;
+    //[SerializeField] private SceneAsset main;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +25,6 @@ public class Win : MonoBehaviour
 
     public void backToMain()
     {
-        SceneManager.LoadScene(main.name);
+        SceneManager.LoadScene(0);
     }
 }

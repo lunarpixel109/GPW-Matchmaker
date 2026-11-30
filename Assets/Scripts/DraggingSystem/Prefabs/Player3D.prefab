@@ -380,7 +380,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48cbea9eca0fcee4a937c87230681b25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPatience
-  maxPatience: 30
+  maxPatience: 60
   currentPatience: 0
   isWaiting: 1
   notificationPanel: {fileID: 0}

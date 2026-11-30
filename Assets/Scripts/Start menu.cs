@@ -4,13 +4,14 @@ using UnityEngine.SceneManagement;
 
 public class Startmenu : MonoBehaviour
 {
-    [SerializeField] SceneAsset level1;
-    [SerializeField] SceneAsset levelTutorial;
+    [SerializeField] Scene level1;
+    [SerializeField] Scene levelTutorial;
 
-
+    
+    
     public void StartButton()
     {
-        SceneManager.LoadScene(level1.name);
+        SceneManager.LoadScene(1);
     }
 
     public void Quit()

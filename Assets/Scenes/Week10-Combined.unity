@@ -1149,6 +1149,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1818148096395731745, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
+      propertyPath: isScoring
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1818148096395731745, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
+      propertyPath: overallScoreManager
+      value: 
+      objectReference: {fileID: 1597045660}
     - target: {fileID: 3615130685699215162, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3210,10 +3218,10 @@ MonoBehaviour:
     excellentBounds: 5
     goodBounds: 25
     okBounds: 50
-  - property: {fileID: 11400000, guid: 01945e66fddb2d03ba058c5a3a7e9fe6, type: 2}
-    excellentBounds: 100
-    goodBounds: 150
-    okBounds: 200
+  - property: {fileID: 11400000, guid: 88c452bb4eeab8f348156e656841ced9, type: 2}
+    excellentBounds: 1
+    goodBounds: 2
+    okBounds: 3
   scoreTextPrefab: {fileID: 3392579282721610367, guid: 07a55bf6235824c6cb694fb0caa22211, type: 3}
   overallScoreText: {fileID: 0}
   transformOffsetToLobby: {x: -221, y: 500}
@@ -3299,7 +3307,10 @@ MonoBehaviour:
   Queue: {fileID: 15580238}
   Lobbies:
   - {fileID: 471755199}
+  - {fileID: 0}
+  - {fileID: 0}
   indexes: 
+  indexOverride: 0
   prefix: {fileID: 11400000, guid: ba70fbd99711e2d48835662371bddd7e, type: 2}
   firstName: {fileID: 11400000, guid: a0d238ef13fcb05478a87a3d7372ccf6, type: 2}
   secondName: {fileID: 11400000, guid: c31ad5b195ae62c44868721bd9f0e693, type: 2}
@@ -3975,6 +3986,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1818148096395731745, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
+      propertyPath: overallScoreManager
+      value: 
+      objectReference: {fileID: 1597045660}
     - target: {fileID: 3615130685699215162, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4299,7 +4314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6464040028245484564, guid: 9fd1181b4fa364dea980279fecf1b297, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
