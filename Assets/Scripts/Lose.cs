@@ -10,7 +10,7 @@ public class Lose : MonoBehaviour
     [SerializeField] private TextMeshProUGUI text;
     [SerializeField] private LevelData loseData;
 
-    [SerializeField] private SceneAsset main;
+    //[SerializeField] private SceneAsset main;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +25,6 @@ public class Lose : MonoBehaviour
     }
     public void backToMain()
     {
-        SceneManager.LoadScene(main.name);
+        SceneManager.LoadScene(0);
     }
 }

@@ -21,5 +21,5 @@ public class LevelData : ScriptableObject
     public float levelTime;
     public float playerGenerationCooldown;
 
-    public SceneAsset scene;
+    public int sceneIndex;
 }

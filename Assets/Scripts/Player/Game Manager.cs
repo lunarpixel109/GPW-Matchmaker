@@ -88,12 +88,12 @@ public class GameManager : MonoBehaviour
 
 					if (nextLexel != null)
 					{
-						SceneManager.LoadScene(nextLexel.scene.name);
+						SceneManager.LoadScene(nextLexel.sceneIndex);
 					}
 					else if (currentLevel.lastDay)
 					{
 						winScene.currentScore = Score;
-						SceneManager.LoadScene(winScene.scene.name);
+						SceneManager.LoadScene(winScene.sceneIndex);
 					}
 				}
 				else

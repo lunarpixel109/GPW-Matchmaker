@@ -3164,10 +3164,6 @@ MonoBehaviour:
     excellentBounds: 5
     goodBounds: 25
     okBounds: 50
-  - property: {fileID: 11400000, guid: 01945e66fddb2d03ba058c5a3a7e9fe6, type: 2}
-    excellentBounds: 100
-    goodBounds: 200
-    okBounds: 300
   - property: {fileID: 11400000, guid: 88c452bb4eeab8f348156e656841ced9, type: 2}
     excellentBounds: 1
     goodBounds: 2
@@ -3187,7 +3183,7 @@ MonoBehaviour:
   - text: Ok
     colour: {r: 0.6901961, g: 0.5791917, b: 0.01568626, a: 1}
     lowerBound: 0.4
-    valueChange: 1
+    valueChange: 0
   - text: Good
     colour: {r: 0.44292888, g: 0.6901961, b: 0.01568626, a: 1}
     lowerBound: 0.5
@@ -3257,8 +3253,8 @@ MonoBehaviour:
   Queue: {fileID: 15580238}
   Lobbies:
   - {fileID: 471755199}
-  - {fileID: 849932151}
-  - {fileID: 290401729}
+  - {fileID: 0}
+  - {fileID: 0}
   indexes: 
   indexOverride: 0
   prefix: {fileID: 11400000, guid: ba70fbd99711e2d48835662371bddd7e, type: 2}
@@ -4264,7 +4260,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6464040028245484564, guid: 9fd1181b4fa364dea980279fecf1b297, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
