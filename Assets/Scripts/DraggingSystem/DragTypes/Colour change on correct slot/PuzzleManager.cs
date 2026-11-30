@@ -1,3 +1,5 @@
+using System;
+using Scoring;
 using TMPro;
 using UnityEngine;
 
@@ -7,8 +9,22 @@ public class PuzzleManager : MonoBehaviour
     public int totalSlots = 3;
 
     int filled;
+    
+    private LobbyScoreManager scoreManager;
+
+    private void Awake() {
+        scoreManager = GetComponent<LobbyScoreManager>();
+    }
 
     void Start() => SetText("Drag each item onto its matching slot.\nGreen means correct, red means wrong.");
+
+    private void OnEnable() {
+        scoreManager.onScoringComplete += ClearSlots;
+    }
+
+    private void OnDisable() {
+        scoreManager.onScoringComplete -= ClearSlots;
+    }
 
     public void SlotFilled()
     {
@@ -27,5 +43,13 @@ public class PuzzleManager : MonoBehaviour
     {
         filled = Mathf.Max(0, filled - 1);
         SetText($"{filled}/{totalSlots} placed.");
+    }
+    
+    public void ClearSlots(FinalScoreLevel a, Transform b)
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--) {
+            PuzzleSlot slot = transform.GetChild(i).gameObject.GetComponent<PuzzleSlot>();
+            slot.ClearSlot();
+        }
     }
 }

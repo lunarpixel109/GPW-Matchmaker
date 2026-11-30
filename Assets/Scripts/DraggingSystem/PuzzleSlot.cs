@@ -92,6 +92,12 @@ public class PuzzleSlot : MonoBehaviour, IDropTarget, IPointerEnterHandler, IPoi
         yield return new WaitForSecondsRealtime(seconds);
         if (occupant == null) img.color = neutral;
     }
+
+    IEnumerator FinishedFlashReset(float seconds) {
+        if (occupant == null) img.color = wrong;
+        yield return new WaitForSecondsRealtime(seconds);
+        if (occupant == null) img.color = neutral;
+    }
     
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -104,5 +110,13 @@ public class PuzzleSlot : MonoBehaviour, IDropTarget, IPointerEnterHandler, IPoi
         // optional: clear it when leaving
         // if (roomWindow && occupant != null && roomWindow.currentItem == occupant.data)
         //     roomWindow.currentItem = null;
+    }
+
+    public void ClearSlot() {
+        occupant = null;
+        StartCoroutine(FinishedFlashReset(3));
+        for (int i = transform.childCount - 1; i >= 0; i--) {
+            Destroy(transform.GetChild(i).gameObject);
+        }
     }
 }
