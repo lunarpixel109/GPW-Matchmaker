@@ -1063,7 +1063,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 230553123754441472, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -334
+      value: -328
       objectReference: {fileID: 0}
     - target: {fileID: 230553123754441472, guid: 028872e273f3dd148a5ee12d561b876f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3224,7 +3224,7 @@ MonoBehaviour:
     okBounds: 3
   scoreTextPrefab: {fileID: 3392579282721610367, guid: 07a55bf6235824c6cb694fb0caa22211, type: 3}
   overallScoreText: {fileID: 0}
-  transformOffsetToLobby: {x: -221, y: 500}
+  transformOffsetToLobby: {x: -200, y: 170}
   finalScoreLevels:
   - text: Terrible
     colour: {r: 0.4716981, g: 0, b: 0, a: 1}
@@ -4314,7 +4314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6464040028245484564, guid: 9fd1181b4fa364dea980279fecf1b297, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

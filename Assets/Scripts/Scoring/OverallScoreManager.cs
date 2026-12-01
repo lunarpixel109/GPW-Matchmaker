@@ -52,7 +52,7 @@ namespace Scoring {
 
         private IEnumerator ShowChangeInScore(FinalScoreLevel level, Transform lobby) {
             var newScoreText = Instantiate(scoreTextPrefab,  lobby);
-            newScoreText.GetComponent<RectTransform>().anchoredPosition = lobby.GetComponent<RectTransform>().anchoredPosition + transformOffsetToLobby;
+            newScoreText.GetComponent<RectTransform>().position = lobby.GetComponent<RectTransform>().position + new Vector3(transformOffsetToLobby.x,  transformOffsetToLobby.y, 0f);
             newScoreText.GetComponentInChildren<TextMeshProUGUI>().text = level.text;
             newScoreText.GetComponentInChildren<TextMeshProUGUI>().color = level.colour;
             yield return new WaitForSeconds(1f);
