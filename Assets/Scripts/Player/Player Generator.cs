@@ -156,6 +156,15 @@ public class PlayerGenerator : MonoBehaviour
         newPlayer.name = PlayerName;
         newItemData.name = PlayerName;
 		newItemData.displayName = PlayerName;
+
+		if (gameManager.GetCurrentLevelData().tutorial)
+		{
+            if (gameManager.tutorialManager.CanRunTutorial(1))
+            {
+                gameManager.tutorialManager.RunTutorial("player generated");
+            }
+            
+		}
 	}
 
 	private void PrintPlayer(Property property, string value)

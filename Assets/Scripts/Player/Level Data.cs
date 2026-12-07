@@ -12,6 +12,7 @@ public class LevelData : ScriptableObject
 
     public bool lastDay;
     public bool winLose;
+    public bool tutorial;
 
     public bool carryPreviousLevelScoreOver;
     public int StartingScore;

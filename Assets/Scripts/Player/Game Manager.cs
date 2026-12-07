@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class GameManager : MonoBehaviour
 
 	[SerializeField] private LevelData winScene;
 	[SerializeField] private LevelData loseScene;
+
+	[SerializeField] public TutorialManager tutorialManager;
 
 
 	public int Score;
@@ -50,6 +53,11 @@ public class GameManager : MonoBehaviour
 		}
 
 		timer = currentLevel.levelTime;
+
+		if (currentLevel.tutorial)
+		{
+			tutorialManager = this.GetComponent<TutorialManager>();
+		}
 	}
 
 	// Update is called once per frame
