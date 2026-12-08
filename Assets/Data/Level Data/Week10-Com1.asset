@@ -29,6 +29,6 @@ MonoBehaviour:
   StartingScore: 0
   winScore: 1000
   currentScore: 0
-  levelTime: 100000
-  playerGenerationCooldown: 4
+  levelTime: 300
+  playerGenerationCooldown: 2
   sceneIndex: 3

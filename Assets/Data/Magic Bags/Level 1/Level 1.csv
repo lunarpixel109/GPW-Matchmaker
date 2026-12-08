@@ -2,7 +2,7 @@ Ping,Region,Skill
 Numbers,Strings,Numbers
 90,N,1
 91,N,1
-89,NE,1
+89,NW,1
 225,S,1
 92,N,1
 207,SE,1
@@ -12,7 +12,7 @@ Numbers,Strings,Numbers
 93,N,1
 201,S,1
 201,SE,1
-87,NE,1
+87,NW,1
 95,NE,1
 203,S,1
 212,S,1

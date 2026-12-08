@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -26,6 +27,8 @@ public class GameManager : MonoBehaviour
 	public int Score;
 	public float timer;
 	public bool pause;
+	
+	public TextMeshProUGUI timerText;
 
 	private void Awake()
 	{
@@ -100,11 +103,14 @@ public class GameManager : MonoBehaviour
 				else
 				{
 					//print("loser");
-					SceneManager.LoadScene(loseScene.name);
+					SceneManager.LoadScene(3);
 				}
 			}
 		}
-
+		
+		TimeSpan time = TimeSpan.FromSeconds(timer);
+		string formatted = time.ToString(@"mm\:ss");
+		timerText.text = formatted;
 	}
 
 	public LevelData GetCurrentLevelData() 
